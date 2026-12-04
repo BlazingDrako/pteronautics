@@ -1,13 +1,15 @@
 // Pteronautics: the umbrella site for Atlas, Works and Loom.
 //
 // The live figures come straight from the programs, which GitHub Pages serves beside this site on the same
-// origin (…/pteronautics-atlas/, …/pteronautics-works/ and …/pteronautics-loom/). They are imported (or, for Loom,
+// origin (…/pteronautics-atlas/, …/pteronautics-hangar/ and …/pteronautics-loom/). They are imported (or, for Loom,
 // framed) at run time, so this page always shows the programs as they are; if one cannot be reached (or a module
 // moves), its figures fall back to text and every link still works. To run locally, serve the folder that holds
 // all four repositories (see README).
 
 const ATLAS = new URL('../pteronautics-atlas/', document.baseURI).href;
-const WORKS = new URL('../pteronautics-works/', document.baseURI).href;
+// Works' engine and UI modules stay in src/ of the pteronautics-hangar repository; Works itself is at /works/ until Hangar replaces it
+const WORKS = new URL('../pteronautics-hangar/', document.baseURI).href;
+const WORKS_APP = WORKS + 'works/';
 const LOOM = new URL('../pteronautics-loom/', document.baseURI).href;
 const $ = sel => document.querySelector(sel);
 
@@ -162,7 +164,7 @@ loadWorks().then(W => {
         r.addEventListener('input', () => { fill(); edit(sl.path, +r.value); note.textContent = sl.note; });
         sl.sync();
         return h('label', { class: 's-slider' }, h('span', {}, sl.label, out), r);
-      }), note, h('a', { class: 's-link', href: WORKS + '#/v/kestrel' }, 'Open Kestrel in Works →'));
+      }), note, h('a', { class: 's-link', href: WORKS_APP + '#/v/kestrel' }, 'Open Kestrel in Works →'));
     const paintGraph = () => { const sm = W.graphSummary(graph); ghead.className = sm.cls; ghead.textContent = sm.text; gbox.replaceChildren(W.graphSvg(graph)); };
     const paintView = () => { try { view.replaceChildren(W.vehicleView(doc, outputsOf(graph), { clmap: true, load: true, mac: false, cg: true, items: false }, { w: view.clientWidth || 520, h: view.clientHeight || 420 }).svg); } catch { } };
     const paintStats = () => {
@@ -206,9 +208,9 @@ loadWorks().then(W => {
 }).catch(err => {
   // Works could not be loaded: keep the page whole, with the links
   console.warn('Pteronautics: the live figures from Works are unavailable', err);
-  $('[data-hero3d]').replaceChildren(h('div', { class: 's-hero-off' }, h('span', { 'data-brand': '', class: 'brand-mark big', html: BRAND_SVG }), h('p', {}, 'The live 3D view loads from Works.'), h('a', { class: 'btn', href: WORKS + '' }, 'Open Works →')));
+  $('[data-hero3d]').replaceChildren(h('div', { class: 's-hero-off' }, h('span', { 'data-brand': '', class: 'brand-mark big', html: BRAND_SVG }), h('p', {}, 'The live 3D view loads from Works.'), h('a', { class: 'btn', href: WORKS_APP }, 'Open Works →')));
   $('[data-hero-caption]').textContent = 'Kestrel, the sample aircraft in Works.';
-  $('[data-demo]').replaceChildren(h('div', { class: 's-ph wide' }, 'The interactive demo loads from Works, which could not be reached just now. ', h('a', { href: WORKS + '#/v/kestrel' }, 'Open Kestrel in Works →')));
+  $('[data-demo]').replaceChildren(h('div', { class: 's-ph wide' }, 'The interactive demo loads from Works, which could not be reached just now. ', h('a', { href: WORKS_APP + '#/v/kestrel' }, 'Open Kestrel in Works →')));
   fallback($('[data-lab-cp]'), 'The airfoil solver loads from Works.'); fallback($('[data-lab-bl]'), 'Not available just now.');
   $('[data-lab-caption]').textContent = '';
 });

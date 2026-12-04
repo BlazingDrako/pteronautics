@@ -5,7 +5,7 @@ The home page of the Pteronautics family: free, open-source aerospace engineerin
 | Program | What it's for | Site |
 | --- | --- | --- |
 | **Pteronautics Atlas** | Learn how the physics works, one concept at a time, with a live visual for every concept | https://blazingdrako.github.io/pteronautics-atlas/ |
-| **Pteronautics Works** | Design whole vehicles on the same validated solvers, coupled together, with requirements checked live | https://blazingdrako.github.io/pteronautics-works/ |
+| **Pteronautics Works** | Design whole vehicles on the same validated solvers, coupled together, with requirements checked live. Being replaced by **Pteronautics Hangar** (same repository) | https://blazingdrako.github.io/pteronautics-hangar/works/ |
 | **Pteronautics Loom** | Model the system in SysML: requirements, functions, logical and physical architecture, interfaces and verification, traced end to end | https://blazingdrako.github.io/pteronautics-loom/ |
 
 This repository is only the umbrella site: https://blazingdrako.github.io/pteronautics/
@@ -17,11 +17,11 @@ GitHub Pages serves this site and the three programs from the same origin, side 
 ```
 https://blazingdrako.github.io/pteronautics/          this site
 https://blazingdrako.github.io/pteronautics-atlas/    Atlas
-https://blazingdrako.github.io/pteronautics-works/    Works
+https://blazingdrako.github.io/pteronautics-hangar/   Hangar (Works at /works/)
 https://blazingdrako.github.io/pteronautics-loom/     Loom
 ```
 
-So the page imports the programs' own modules at run time, from `../pteronautics-atlas/` and `../pteronautics-works/`:
+So the page imports the programs' own modules at run time, from `../pteronautics-atlas/` and `../pteronautics-hangar/` (Works' modules, in its `src/`):
 
 - **From Atlas:** the line-art preview of every tool (`js/previews.js`), the same drawings as the Atlas home page.
 - **From Works:** Kestrel solved by the coupling graph and drawn in 3D, the slider demo that drives the real graph, and an mfoil airfoil solution run in a Web Worker.
@@ -50,7 +50,7 @@ git clone https://github.com/BlazingDrako/pteronautics-atlas
 ```
 
 ```bash
-git clone https://github.com/BlazingDrako/pteronautics-works
+git clone https://github.com/BlazingDrako/pteronautics-hangar
 ```
 
 ```bash
