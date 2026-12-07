@@ -3,10 +3,9 @@
 
     http://localhost:8780/pteronautics/          this site
     http://localhost:8780/pteronautics-atlas/    Atlas  (clone it beside this folder)
-    http://localhost:8780/pteronautics-hangar/   Hangar, with Works at /works/  (clone it beside this folder)
     http://localhost:8780/pteronautics-loom/     Loom   (clone it beside this folder)
 
-The site loads its live figures from ../pteronautics-atlas/, ../pteronautics-hangar/ and ../pteronautics-loom/. Only these four folders
+The site loads its live figures from ../pteronautics-atlas/ and ../pteronautics-loom/. Only these three folders
 are served, and only to this computer (127.0.0.1). Usage: python3 serve.py [port] [--no-browser]
 """
 import http.server, os, posixpath, sys, urllib.parse, webbrowser
@@ -16,7 +15,7 @@ PORT = int(args[0]) if args else 8780
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARENT = os.path.dirname(HERE)
 def beside(*names):
-    """The first of these folders that exists beside this one (clones are named pteronautics-*, or Atlas, Hangar, Loom)."""
+    """The first of these folders that exists beside this one (clones are named pteronautics-*, or Atlas, Loom)."""
     for n in names:
         if os.path.isdir(os.path.join(PARENT, n)):
             return os.path.join(PARENT, n)
@@ -24,7 +23,7 @@ def beside(*names):
 
 
 SITES = {"pteronautics": HERE, "pteronautics-atlas": beside("pteronautics-atlas", "Atlas"),
-         "pteronautics-hangar": beside("pteronautics-hangar", "Hangar", "pteronautics-works", "Works"), "pteronautics-loom": beside("pteronautics-loom", "Loom")}
+         "pteronautics-loom": beside("pteronautics-loom", "Loom")}
 
 for name, path in SITES.items():
     if not os.path.isdir(path):

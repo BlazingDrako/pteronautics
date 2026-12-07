@@ -1,4 +1,4 @@
-/* Pteronautics Works — design tokens shared with Pteronautics Atlas (copied from Atlas css/styles.css), then the Works layout */
+/* Pteronautics — the family's design tokens (from Atlas css/styles.css) and shared components */
 /* Fonts are bundled so the app works offline (SIL Open Font License, see assets/fonts/) */
 @font-face { font-family: "Space Grotesk"; font-style: normal; font-display: swap; font-weight: 300 700; src: url(../assets/fonts/SpaceGrotesk.woff2) format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-display: swap; font-weight: 100 800; src: url(../assets/fonts/JetBrainsMono.woff2) format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
@@ -78,7 +78,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 :root[data-resolved-theme="dark"] { --sidebar: #0f1218; }
 :root { --sidebar: var(--bg-elev); }
 
-/* ---------- brand (same mark and lockup as Atlas, product name WORKS) ---------- */
+/* ---------- brand (same mark and lockup as Atlas) ---------- */
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 16px; color: var(--text); }
 .brand-mark { width: 30px; height: 30px; display: block; flex: none; }
 .brand-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -89,7 +89,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 .brand-sub { font-size: 11px; color: var(--text-3); }
 .brand-product { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 
-/* ---------- shell: hangar ---------- */
+/* ---------- shell ---------- */
 .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { background: var(--sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 12px 12px; gap: 2px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .nav-group { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--text-3); padding: 14px 10px 5px; }
@@ -103,7 +103,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 .sidebar-foot { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
 .sidebar-credit { font-size: 11px; color: var(--text-3); padding: 10px 10px 2px; margin-top: 6px; border-top: 1px solid var(--border); }
 
-.hangar { padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .eyebrow { font-size: 12px; color: var(--text-3); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
 .hero-title { margin-top: 6px; font-size: 34px; font-weight: 600; letter-spacing: -0.03em; }
 .hero-title em { font-style: normal; color: var(--accent); }
@@ -356,7 +355,6 @@ svg text { font-family: var(--font); }
   .sidebar .nav-group, .sidebar .nav-item.planned, .sidebar-credit { display: none; }
   .sidebar .nav-item { width: auto; }
   .sidebar-foot { margin-top: 0; padding-top: 0; flex-direction: row; }
-  .hangar { padding: 20px 16px 32px; }
   .hero-title { font-size: 26px; }
   .topbar { position: static; }
   .ws-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 12px; height: auto; min-height: 0; }

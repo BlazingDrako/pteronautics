@@ -16,8 +16,9 @@ along with this program (see LICENSE).  If not, see
 <https://www.gnu.org/licenses/>.
 
 Parts copied from the other Pteronautics programs (same author, GPL-3.0):
-  css/pteronautics.css is the shared design system from Pteronautics Works.
+  css/pteronautics.css is the family's shared design system (tokens from Pteronautics Atlas).
   css/previews.css is the tool-card preview styling from Pteronautics Atlas.
+  js/previews.js is the tool-card preview drawings from Pteronautics Atlas.
 
 Third-party:
   assets/fonts/ contains Space Grotesk and JetBrains Mono, used under the
