@@ -27,7 +27,7 @@
   <div class="nav-in glass">
     <a class="gb-brand" href="#top" aria-label="Pteronautics, top of the page"><span class="brand-mark" data-brand></span><span class="gb-name">Pteronautics</span></a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#atlas">Atlas</a><a href="#tools">Tools</a><a href="#loom">Loom</a><a href="#model">Live model</a><a href="#open">Open source</a>
+      <a href="#atlas">Atlas</a><a href="#loom">Loom</a><a href="#open">Open source</a>
     </nav>
     <div class="nav-cta">
       <a class="pill ghost hide-sm" href="../pteronautics-atlas/">Atlas</a>
@@ -43,9 +43,8 @@
     <canvas class="scene-canvas" data-scene="earth" aria-hidden="true"></canvas>
     <div class="scene-shade" aria-hidden="true"></div>
     <div class="scene-copy">
-      <p class="kicker" data-reveal>Pteronautics · Free aerospace engineering, in your browser</p>
       <h1 id="hero-title" data-reveal>From first principles<br><span class="dim">to the whole system</span></h1>
-      <p class="lede" data-reveal>Two programs, one family. <b>Atlas</b> teaches the physics with a live visual for every concept. <b>Loom</b> models the whole system in SysML, from requirements to the parts that meet them.</p>
+      <p class="lede" data-reveal>Free aerospace engineering in your browser. Learn the physics in <b>Atlas</b>, model the system in <b>Loom</b>.</p>
       <div class="actions" data-reveal>
         <a class="btn solid" href="../pteronautics-atlas/">Launch Atlas <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn glass" href="../pteronautics-loom/">Launch Loom <span class="arr" aria-hidden="true">→</span></a>
@@ -55,9 +54,6 @@
       <div class="ro"><span>Mission clock</span><b data-clock>T+ 00:00:00</b></div>
       <div class="ro"><span>Programs</span><b>02</b></div>
       <div class="ro"><span>Atlas tools</span><b data-tool-count>17</b></div>
-      <div class="ro hide-md"><span>SysML diagrams</span><b>09</b></div>
-      <div class="ro hide-md"><span>Install</span><b>None</b></div>
-      <div class="ro hide-md"><span>License</span><b>GPL-3.0</b></div>
       <a class="scroll-cue" href="#atlas" aria-label="Scroll to Atlas"><span>Scroll</span><i aria-hidden="true"></i></a>
     </div>
   </section>
@@ -70,20 +66,19 @@
       <p class="kicker" data-reveal><span class="num">01</span>Pteronautics Atlas · Learn</p>
       <h2 class="poster" id="atlas-title" data-reveal>Atlas</h2>
       <p class="line" data-reveal>Aerospace engineering you can see.</p>
-      <p class="lede" data-reveal>Interactive tools across aerodynamics, propulsion, structures, flight and orbits. Every result comes with a picture: watch pressure build on a wing, the boundary layer separate, shocks form and engines breathe.</p>
+      <p class="lede" data-reveal>Seventeen interactive tools, from airfoils to orbits. Every result comes with a picture.</p>
       <div class="actions" data-reveal>
         <a class="btn solid" href="../pteronautics-atlas/">Launch Atlas <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn glass" href="#tools">See every tool</a>
+        <a class="btn glass" href="#tools">Every tool</a>
       </div>
     </div>
     <aside class="instrument glass" aria-label="The flow on this page" data-reveal>
-      <div class="inst-head"><span class="live-dot" aria-hidden="true"></span><span>Live · Joukowski section</span></div>
+      <div class="inst-head"><span class="live-dot" aria-hidden="true"></span><span>Live · hover to pitch</span></div>
       <div class="inst-ros">
         <div class="ro"><span>Angle of attack</span><b><i data-alpha>6.0</i><small>°</small></b></div>
-        <div class="ro"><span>Lift coefficient</span><b data-cl>0.00</b></div>
+        <div class="ro"><span>Lift coeff.</span><b data-cl>0.00</b></div>
       </div>
       <div class="inst-scale"><span>Slower</span><i aria-hidden="true"><b style="background:#ff7054"></b><b style="background:#f3a690"></b><b style="background:#d6e0ec"></b><b style="background:#8cc4e8"></b><b style="background:#46aaeb"></b></i><span>Faster</span></div>
-      <p class="inst-note">Potential flow, coloured by speed. Move over the flow to pitch the wing.</p>
     </aside>
   </section>
 
@@ -98,7 +93,7 @@
         <div class="seg glass" role="tablist" aria-label="Disciplines" data-filter data-reveal></div>
       </div>
       <div class="cards" data-atlas-tools></div>
-      <p class="fine" data-reveal>Every solver is checked against closed-form results, textbook tables, published data and reference codes: <a href="https://github.com/BlazingDrako/pteronautics-atlas/blob/main/docs/validation.md">how Atlas is validated</a> · <a href="../pteronautics-atlas/tests/">run the checks in your browser</a></p>
+      <p class="fine" data-reveal>Every solver is checked against references · <a href="https://github.com/BlazingDrako/pteronautics-atlas/blob/main/docs/validation.md">How Atlas is validated</a></p>
     </div>
   </section>
 
@@ -110,19 +105,19 @@
       <p class="kicker" data-reveal><span class="num">02</span>Pteronautics Loom · Model</p>
       <h2 class="poster" id="loom-title" data-reveal>Loom</h2>
       <p class="line" data-reveal>Every requirement, woven through to the part that meets it.</p>
-      <p class="lede" data-reveal>Model-based systems engineering in SysML. Requirements, functions, logical and physical architecture and verification live in one model, traced end to end, and every diagram is a view of it.</p>
+      <p class="lede" data-reveal>Systems engineering in SysML: one model, traced end to end, every diagram a view of it.</p>
       <div class="actions" data-reveal>
         <a class="btn solid" href="../pteronautics-loom/">Launch Loom <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn glass" href="#model">See a model, live</a>
+        <a class="btn glass" href="#model">See it live</a>
       </div>
     </div>
     <aside class="instrument glass layers" aria-label="Loom's four layers" data-reveal>
       <div class="inst-head"><span>Four layers · one thread</span></div>
       <ol class="layer-list">
-        <li style="--lc: var(--layer-r)"><b>R</b><span><em>Requirements</em>What the system must do</span></li>
-        <li style="--lc: var(--layer-f)"><b>F</b><span><em>Functions</em>What it does to get there</span></li>
-        <li style="--lc: var(--layer-l)"><b>L</b><span><em>Logical</em>How it is broken down</span></li>
-        <li style="--lc: var(--layer-p)"><b>P</b><span><em>Physical</em>The parts that meet it</span></li>
+        <li style="--lc: var(--layer-r)"><b>R</b><em>Requirements</em></li>
+        <li style="--lc: var(--layer-f)"><b>F</b><em>Functions</em></li>
+        <li style="--lc: var(--layer-l)"><b>L</b><em>Logical</em></li>
+        <li style="--lc: var(--layer-p)"><b>P</b><em>Physical</em></li>
       </ol>
     </aside>
   </section>
@@ -144,12 +139,6 @@
         <div class="window-frame" data-loom-frame><div class="ph">Loading the CubeSat sample…</div></div>
       </div>
       <p class="caption" data-loom-caption>The CubeSat power system sample, running in Loom on this page.</p>
-      <div class="features">
-        <div class="feature glass" data-reveal><span class="num">A</span><b>Real SysML, v1 and v2</b><p>Nine diagram kinds, in SysML or SysML v2 words, with tool palettes and smart connections.</p></div>
-        <div class="feature glass" data-reveal><span class="num">B</span><b>Traced and checked live</b><p>The Systems V shows what is satisfied, verified and passed; equations solve as you type.</p></div>
-        <div class="feature glass" data-reveal><span class="num">C</span><b>Plain text, ready for git</b><p>A project is a folder of SysML v2 text files you can diff, review and merge.</p></div>
-        <div class="feature glass" data-reveal><span class="num">D</span><b>Fits your tools</b><p>Cameo and MagicDraw models, ReqIF and Excel, SysML v2 API servers. Installs and works offline.</p></div>
-      </div>
     </div>
   </section>
 
@@ -158,13 +147,12 @@
     <div class="wrap">
       <p class="kicker" data-reveal><span class="num">03</span>Open source</p>
       <h2 class="title big" id="open-title" data-reveal>Yours to use, study, share and change.</h2>
-      <p class="lede" data-reveal>Pteronautics is free software under the GNU General Public License v3.0. Plain JavaScript modules, no build step and nothing to install: open the pages, or run them offline with a tiny local server.</p>
+      <p class="lede" data-reveal>Free software under the GPL v3.0. No build step, nothing to install, no account.</p>
       <div class="repos">
         <a class="repo glass" href="https://github.com/BlazingDrako/pteronautics-atlas" data-reveal><b>pteronautics-atlas</b><p>The interactive tools, the solver core and its validation suite.</p><span class="go">Source on GitHub <span class="arr" aria-hidden="true">→</span></span></a>
         <a class="repo glass" href="https://github.com/BlazingDrako/pteronautics-loom" data-reveal><b>pteronautics-loom</b><p>The SysML model, its diagrams, the SysML v2 text, analysis, validation and exchange.</p><span class="go">Source on GitHub <span class="arr" aria-hidden="true">→</span></span></a>
         <a class="repo glass" href="https://github.com/BlazingDrako/pteronautics" data-reveal><b>pteronautics</b><p>This site. It loads its live figures straight from Atlas and Loom.</p><span class="go">Source on GitHub <span class="arr" aria-hidden="true">→</span></span></a>
       </div>
-      <p class="fine" data-reveal>No install and no account. Nothing you make leaves your browser unless you save it.</p>
     </div>
   </section>
 </main>

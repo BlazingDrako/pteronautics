@@ -365,8 +365,7 @@ const ATLAS_TOOLS = [
       return h('a', { class: 'card glass m-card' + (WIDE.has(id) && filter === 'all' ? ' wide' : ''), href: `${ATLAS}#/${id}`, 'data-group': group, hidden: filter !== 'all' && filter !== group },
         h('div', { class: 'card-preview', html: art }),
         h('div', { class: 'card-body' },
-          h('span', { class: 'card-k' }, group),
-          h('div', { class: 'card-name' }, h('span', {}, title), h('span', { class: 'arr', 'aria-hidden': 'true' }, '→')),
+          h('div', { class: 'card-name' }, h('span', {}, title)),
           h('span', { class: 'card-text' }, blurb)));
     }));
   };
