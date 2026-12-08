@@ -56,65 +56,159 @@ const whenVisible = (el, fn) => {
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '400px' });
   io.observe(el);
 };
-const fallback = (el, text) => el && el.replaceChildren(h('div', { class: 's-ph' }, text));
+const fallback = (el, text) => el && el.replaceChildren(h('div', { class: 'ph' }, text));
 
-// ---------------------------------------------------------------- Atlas: the tools, with Atlas's own preview drawings
-// (titles and one-line summaries follow the Atlas home page; the drawings are Atlas's, copied into js/previews.js)
+// ---------------------------------------------------------------- the top bar: solid once the page scrolls; the section you are in
+{
+  const top = $('[data-top]');
+  const links = [...document.querySelectorAll('.top-links a')];
+  const paint = () => {
+    top.classList.toggle('solid', scrollY > 24);
+    let on = null;
+    for (const a of links) { const s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < innerHeight * 0.4) on = a; }
+    for (const a of links) a.classList.toggle('on', a === on);
+  };
+  addEventListener('scroll', paint, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+}
+
+// ---------------------------------------------------------------- drawings: the hero's flow and Loom's threads
+const NS = 'http://www.w3.org/2000/svg';
+const LAYERS = ['var(--layer-r)', 'var(--layer-f)', 'var(--layer-l)', 'var(--layer-p)'];
+const pathD = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+const svgEl = (vb, inner) => `<svg xmlns="${NS}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
+
+// a NACA 4-digit section (upper and lower surface, chord 1, leading edge at the origin)
+function naca(m, p, t, n = 60) {
+  const up = [], lo = [];
+  for (let i = 0; i <= n; i++) {
+    const x = (1 - Math.cos(Math.PI * i / n)) / 2;
+    const yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4);
+    const yc = x < p ? m / (p * p) * (2 * p * x - x * x) : m / ((1 - p) ** 2) * (1 - 2 * p + 2 * p * x - x * x);
+    up.push([x, yc + yt]); lo.push([x, yc - yt]);
+  }
+  return { up, lo };
+}
+
+// the hero: streamlines bend round a wing section, and the four that pass closest leave it as Loom's threads
+function heroFlow() {
+  const W = 1600, H = 900, LE = 960, C = 420, YC = 430, AOA = 6 * Math.PI / 180;
+  const place = ([x, y]) => { const X = x * C, Y = -y * C; return [LE + X * Math.cos(AOA) - Y * Math.sin(AOA), YC + X * Math.sin(AOA) + Y * Math.cos(AOA)]; };
+  const { up, lo } = naca(0.02, 0.4, 0.12);
+  const U = up.map(place), L = lo.map(place);
+  const foil = pathD([...U, ...L.slice().reverse()]) + 'Z';
+  const TE = U[U.length - 1][0], TEy = U[U.length - 1][1];
+  // the section's centre line and half thickness at x, sampled on a fine grid
+  const lerp = (P, x) => { for (let i = 1; i < P.length; i++) if (P[i][0] >= x) { const [a, b] = [P[i - 1], P[i]], t = (x - a[0]) / ((b[0] - a[0]) || 1); return a[1] + t * (b[1] - a[1]); } return P[P.length - 1][1]; };
+  const centre = x => x < LE ? YC + (x - LE) * Math.tan(AOA) * Math.exp((x - LE) / 160)
+    : x > TE ? TEy + (x - TE) * Math.tan(AOA) * 0.6 * Math.exp(-(x - TE) / 420)
+      : (lerp(U, x) + lerp(L, x)) / 2;
+  const half = x => x <= LE || x >= TE ? 0 : (lerp(L, x) - lerp(U, x)) / 2;
+  const stream = (y0) => {
+    const d = y0 - YC, s = Math.sign(d) || 1, ad = Math.abs(d);
+    const follow = Math.exp(-((d / 300) ** 2)), push = 1.15 * Math.exp(-ad / 240), blur = 8 + ad * 0.5;
+    const pts = [];
+    for (let x = -40; x <= W + 40; x += 12) {
+      // thickness felt further out is smoothed over a wider stretch
+      let t = 0, n = 0;
+      for (let k = -3; k <= 3; k++) { const w = Math.exp(-k * k / 4); t += w * half(x + k * blur); n += w; }
+      pts.push([x, y0 + follow * (centre(x) - YC) + s * push * (t / n) + s * Math.max(0, 1 - ad / 60) * 6]);
+    }
+    return pts;
+  };
+  let lines = '', runs = '', threads = '';
+  const rows = [];
+  for (let y0 = YC - 15 - 30 * 15; y0 <= H + 30; y0 += 30) rows.push(y0);
+  const near = rows.slice().sort((a, b) => Math.abs(a - YC) - Math.abs(b - YC)).slice(0, 4).sort((a, b) => a - b);
+  rows.forEach((y0, k) => {
+    let pts = stream(y0);
+    if (near.includes(y0)) pts = pts.filter(p => p[0] <= LE - 140);   // the stretch before the wing stays plain
+    const d = pathD(pts);
+    lines += `<path class="fl-stream" d="${d}"/>`;
+    if (k % 2 && !near.includes(y0)) runs += `<path class="fl-run" d="${d}" style="animation-delay:${(-k * 0.37) % 2.2}s"/>`;
+  });
+  near.forEach((y0, i) => {
+    // from just ahead of the wing the line takes a layer's colour; behind it the four weave across one another
+    const pts = stream(y0).filter(p => p[0] >= LE - 152).map(([x, y]) => {
+      const r = Math.max(0, Math.min(1, (x - TE - 30) / 280));
+      return [x, y + r * ((TEy + 40 - y) * 0.6 + 30 * Math.sin((x - TE) / 64 + i * Math.PI / 2))];
+    });
+    const d = pathD(pts), c = LAYERS[i];
+    threads += `<path class="fl-glow" d="${d}" style="stroke:${c}"/><path class="fl-thread" d="${d}" style="stroke:${c}"/><path class="fl-spark" pathLength="1000" d="${d}" style="stroke:${c};animation-delay:${-i * 1.75}s"/>`;
+    const kx = TE + 330 + i * 64, kp = pts.reduce((a, p) => Math.abs(p[0] - kx) < Math.abs(a[0] - kx) ? p : a);
+    threads += `<circle class="fl-knot" cx="${kp[0].toFixed(1)}" cy="${kp[1].toFixed(1)}" r="5" style="stroke:${c}"/>`;
+  });
+  return svgEl(`0 0 ${W} ${H}`, lines + runs + threads + `<path class="fl-foil" d="${foil}"/>`);
+}
+
+// Loom's band: the four layer threads woven across a warp
+function loomThreads() {
+  const W = 1000, H = 600;
+  let warp = '', out = '';
+  for (let x = 40; x < W; x += 48) warp += `<path class="lt-warp" d="M${x} 0V${H}"/>`;
+  LAYERS.forEach((c, i) => {
+    const pts = [];
+    for (let x = -20; x <= W + 20; x += 10) pts.push([x, H * 0.5 + (90 + i * 18) * Math.sin(x / (150 + i * 23) + i * 1.3) * (0.4 + 0.6 * Math.sin(x / 520 + i))]);
+    const d = pathD(pts);
+    out += `<path class="lt-glow" d="${d}" style="stroke:${c}"/><path class="lt-line" d="${d}" style="stroke:${c}"/><path class="lt-run" pathLength="1000" d="${d}" style="stroke:${c};animation-delay:${-i * 2.2}s"/>`;
+  });
+  return svgEl(`0 0 ${W} ${H}`, warp + out);
+}
+$('[data-hero-art]').innerHTML = heroFlow();
+$('[data-loom-art]').innerHTML = loomThreads();
+
+// ---------------------------------------------------------------- Atlas: every tool, with Atlas's own preview drawings
+// (titles and one-line summaries follow Atlas's tool list in js/app.js; the drawings are Atlas's, copied into js/previews.js)
 const ATLAS_TOOLS = [
-  ['Aerodynamics', [
+  ['Aerodynamics', 'Wings, shocks and flow you can paint into.', [
     ['airfoil', 'Airfoil Lab', 'Viscous airfoil analysis with live pressure, streamlines, boundary layer, transition and stall.'],
     ['wings', 'Wings & 3D Aero', 'Lift across the span, tip vortices and induced drag, and where a wing stalls first.'],
     ['compressible', 'Shocks & Nozzles', 'Shocks, expansion fans and nozzles you can see, down to Mach diamonds in the plume.'],
     ['cfd', 'Fluid Flow Sandbox', 'Real-time 2-D viscous flow on your GPU: draw obstacles and drag them through the fluid.']]],
-  ['Propulsion', [
+  ['Propulsion', 'Cycles, rockets, jets and rotors, station by station.', [
     ['cycles', 'Thermodynamic Cycles', 'Otto, Diesel, Brayton and pulse cycles, in a running cylinder or a gas turbine.'],
     ['rocket', 'Rocket Engines', 'Size a liquid engine from a thrust requirement, burn a solid grain back, stage a launcher.'],
     ['turbine', 'Jet Engine Cycles', 'Turbojets to scramjets station by station, with a cut-away and a T–s diagram.'],
     ['heat', 'Heat Transfer', 'Layered walls, convection correlations, and radiation from the Planck spectrum to shields.'],
     ['rotors', 'Propellers & Rotors', 'Blade element momentum theory, helicopter power and autorotation, multirotor endurance.']]],
-  ['Structures', [
+  ['Structures', 'Beams, frames and materials that bend where you push.', [
     ['structures', 'Structures Workbench', 'Free-body diagrams, frames and trusses, 2-D FEA, sections, vibration and buckling.'],
-    ['materials', 'Fatigue & Composites', 'Crack growth cycle by cycle, and laminates built ply by ply.', 'planned']]],
-  ['Flight & space', [
+    ['materials', 'Fatigue & Composites', 'Watch a crack grow cycle by cycle, count a flight\'s load cycles, and build a laminate ply by ply.']]],
+  ['Flight & space', 'From the atmosphere to orbit and back.', [
     ['flight', 'Flight & Atmosphere', 'The standard atmosphere, performance, the envelope and stability for five aircraft.'],
     ['gnc', 'Guidance & Navigation', 'Control loops, fly-by-wire, autopilots, navigation and INS/GNSS filtering.'],
     ['orbits', 'Orbital Mechanics', 'The six elements in 3D, transfers, ground tracks and Δv budgets from the pad to Mars.'],
-    ['launch', 'Launch & Reentry', 'Stage a rocket to orbit through max-Q, then bring a capsule home.', 'planned'],
-    ['spacecraft', 'Spacecraft Systems', 'Pointing, thermal balance, and power and link budgets.', 'planned']]],
-  ['Reference', [
+    ['launch', 'Launch & Reentry', 'Fly a gravity turn through max-Q into orbit, then bring a capsule home through reentry.'],
+    ['spacecraft', 'Spacecraft Systems', 'Flip a spinning body, slew it with reaction wheels, and close its power, thermal and link budgets.']]],
+  ['Reference', 'Every formula, solved for any variable.', [
     ['formulas', 'Formula Library', 'Aerospace formulas you can solve for any variable, with a plot and units.']]],
 ];
 {
-  // one grid: the two foundational tools wide, the other twelve in rows of four, then the planned tools
   const box = $('[data-atlas-tools]');
-  const live = ATLAS_TOOLS.flatMap(([group, tools]) => tools.filter(t => !t[3]).map(t => [group, ...t]));
-  const planned = ATLAS_TOOLS.flatMap(([group, tools]) => tools.filter(t => t[3]).map(t => [group, ...t]));
-  const WIDE = new Set(['airfoil', 'wings']);
-  const card = (PREVIEWS, [group, id, title, blurb, status]) => {
+  const count = ATLAS_TOOLS.reduce((n, g) => n + g[2].length, 0);
+  $('[data-tool-count]').textContent = String(count).padStart(2, '0');
+  const pad = n => String(n).padStart(2, '0');
+  const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  const tool = (PREVIEWS, [id, title, blurb]) => {
     const art = PREVIEWS && PREVIEWS[id] ? (() => { try { return PREVIEWS[id](); } catch { return ''; } })() : '';
-    const inner = [h('div', { class: 'card-preview', html: art }),
-      h('div', { class: 'm-body' }, h('span', { class: 'm-group' }, group), h('div', { class: 'm-title' }, h('b', {}, title), status ? h('span', { class: 'tag' }, status) : null), h('span', {}, blurb))];
-    return status ? h('div', { class: 'm-card pnl dim' }, ...inner) : h('a', { class: 'm-card pnl' + (WIDE.has(id) ? ' wide' : ''), href: `${ATLAS}#/${id}` }, ...inner);
+    return h('a', { class: 'tool m-card', href: `${ATLAS}#/${id}` },
+      h('div', { class: 'card-preview', html: art }),
+      h('div', { class: 'tool-body' }, h('div', { class: 'tool-name' }, h('span', {}, title), h('i', { html: arrow })), h('span', { class: 'tool-blurb' }, blurb)));
   };
-  const paint = (PREVIEWS = null) => box.replaceChildren(
-    h('div', { class: 's-tools' }, live.map(t => card(PREVIEWS, t))),
-    h('div', { class: 's-group-head' }, h('h3', {}, 'Coming next to Atlas')),
-    h('div', { class: 's-tools planned' }, planned.map(t => card(PREVIEWS, t))));
+  const paint = (PREVIEWS = null) => {
+    box.replaceChildren(...ATLAS_TOOLS.map(([group, line, tools]) => h('div', { class: 'discipline' },
+      h('div', { class: 'disc-head' }, h('h4', { class: 'disc-name' }, group, h('span', { class: 'mono' }, pad(tools.length))), h('p', { class: 'disc-line' }, line)),
+      h('div', { class: 'disc-tools' }, tools.map(t => tool(PREVIEWS, t))))));
+  };
   paint();
-  import('./previews.js').then(m => paint(m.PREVIEWS)).catch(() => { });
+  import('./previews.js').then(m => {
+    paint(m.PREVIEWS);
+    // Atlas's band: one of its drawings, large, always moving
+    const art = $('[data-atlas-art]');
+    if (m.PREVIEWS.orbits) art.replaceChildren(h('div', { class: 'card-preview big', html: m.PREVIEWS.orbits() }));
+  }).catch(() => { });
 }
-
-// ---------------------------------------------------------------- hero: two of the Atlas drawings
-import('./previews.js').then(({ PREVIEWS }) => {
-  const main = $('[data-hero-main]');
-  if (PREVIEWS.airfoil) main.replaceChildren(h('div', { class: 'card-preview', html: PREVIEWS.airfoil() }));
-  const el = $('[data-hero-atlas]');
-  if (PREVIEWS.wings) el.replaceChildren(h('a', { class: 'm-card s-hero-card', href: `${ATLAS}#/wings`, 'aria-hidden': null },
-    h('div', { class: 'card-preview', html: PREVIEWS.wings() }), h('span', {}, h('b', {}, 'Atlas'), ' · Wings & 3D Aero')));
-}).catch(() => {
-  // the drawings could not be loaded: keep the page whole, with the link
-  $('[data-hero-main]').replaceChildren(h('div', { class: 's-hero-off' }, h('span', { 'data-brand': '', class: 'brand-mark big', html: BRAND_SVG }), h('p', {}, 'Airfoil Lab, in Atlas.'), h('span', { class: 'btn' }, 'Open Atlas →')));
-});
 
 // ---------------------------------------------------------------- Loom: the CubeSat sample, live in a frame
 // Loom's embed page builds a sample model and shows one of its views, read-only (pan, zoom, select). It is drawn
@@ -138,10 +232,10 @@ import('./previews.js').then(({ PREVIEWS }) => {
     const v = VIEWS.find(x => x[0] === view);
     if (!frame) {
       frame = h('iframe', { title: 'A live view of the CubeSat sample in Pteronautics Loom', loading: 'lazy', src: src(view) });
-      frame.addEventListener('load', () => frameBox.querySelector('.s-ph')?.remove());
+      frame.addEventListener('load', () => frameBox.querySelector('.ph')?.remove());
       frameBox.append(frame);
     } else frame.src = src(view);
-    cap.textContent = `${v ? v[2] : ''} The CubeSat power system sample, running in Loom: drag to pan, scroll to zoom.`;
+    cap.textContent = `${v ? v[2] : ''} Drag to pan, scroll to zoom.`;
   };
   if (box) {
     tabs.replaceChildren(...VIEWS.map(([view, label]) => h('button', { type: 'button', role: 'tab', 'data-view': view, 'aria-selected': 'false', onclick: () => show(view) }, label)));

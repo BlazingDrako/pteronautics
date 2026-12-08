@@ -21,7 +21,7 @@ https://blazingdrako.github.io/pteronautics-loom/     Loom
 
 So the page frames Loom live from `../pteronautics-loom/`, and links into Atlas:
 
-- **From Atlas:** the line-art preview of every tool, including the two in the hero. Atlas's Home no longer uses them, so they are kept here in `js/previews.js`.
+- **From Atlas:** the line-art preview of every tool, and the large orbit drawing behind Atlas's band. Atlas's Home no longer uses them, so they are kept here in `js/previews.js`.
 - **From Loom:** the CubeSat power system sample, live and read-only (pan, zoom, select), in a frame: Loom's `embed.html` builds the sample and shows the view the tabs pick (the Systems V, a block diagram, an activity, equations, requirements, states). It is drawn by Loom with Loom's own styles, which is why it is a frame rather than an import, and it follows this page's light or dark theme.
 
 Loom is never copied or screenshotted, so the page always shows it as it is. If it cannot be reached, its figure falls back to text and every link still works. If you rename or move these files in Loom, update `js/site.js`:
@@ -30,7 +30,7 @@ Loom is never copied or screenshotted, so the page always shows it as it is. If 
 
 The tool names and one-line summaries of Atlas's tools are written into `js/site.js` (the `ATLAS_TOOLS` list), following the Atlas home page; update them there when Atlas gains a tool.
 
-The design tokens and fonts are copied from the family's shared design system (`css/pteronautics.css`, whose tokens come from Atlas), and the preview styles from Atlas (`css/previews.css`), so the site keeps its look on its own.
+The page uses the same "flight deck" language as Atlas and Loom: one thin bar along the top, poster type, mono kickers and telemetry, full-bleed bands and hairline grids. `css/tokens.css` is a copy of Atlas's `css/tokens.css` (keep them in step), `css/base.css` holds the fonts and the brand mark, and the preview styles come from Atlas (`css/previews.css`), so the site keeps its look on its own. The hero's flow (streamlines round a wing that leave it as Loom's four layer threads) and the threads behind Loom's band are drawn in `js/site.js`.
 
 ## Run it locally
 
