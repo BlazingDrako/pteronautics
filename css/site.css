@@ -87,7 +87,7 @@ body.site { background: var(--void); color: var(--ink); overflow-x: hidden; }
               linear-gradient(180deg, rgba(4, 6, 10, .55) 0%, rgba(4, 6, 10, 0) 16%); }
 .scene-copy { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 160px var(--pad) 80px; }
 .scene h1 { margin: 22px 0 0; font-size: clamp(44px, 6.2vw, 100px); font-weight: 600; line-height: .94; letter-spacing: -.035em; text-transform: uppercase; }
-.scene h1 .dim { color: transparent; -webkit-text-stroke: 1.2px rgba(226, 236, 248, .6); }
+.scene h1 .accent { color: var(--accent); }
 .poster { margin: 18px 0 0 -.04em; font-size: clamp(88px, 14vw, 220px); font-weight: 600; line-height: .8; letter-spacing: -.055em; text-transform: uppercase;
   color: var(--ink); }
 .line { margin: 26px 0 0; max-width: 17em; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
