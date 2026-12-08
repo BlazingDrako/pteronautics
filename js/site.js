@@ -71,7 +71,8 @@ for (const el of $$('[data-brand]')) el.innerHTML = BRAND_SVG;
 }
 
 // ---------------------------------------------------------------- a scene: a canvas that redraws itself while on screen
-function scene(canvas, { init, frame, dprMax = 2 }) {
+const FRAME_MS = 1000 / 30;
+function scene(canvas, { init, frame, dprMax = 1.5 }) {
   const ctx = canvas.getContext('2d');
   const S = { w: 0, h: 0, t: 0, dt: 0, ctx, canvas };
   let on = false, raf = 0, last = 0;
@@ -82,10 +83,12 @@ function scene(canvas, { init, frame, dprMax = 2 }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     init && init(S);
   };
+  // background scenes are decoration: 30 frames a second looks the same and halves the drawing work
   const loop = (now) => {
-    S.dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now; S.t += S.dt;
-    frame(S);
     if (on && !REDUCE) raf = requestAnimationFrame(loop);
+    if (last && now - last < FRAME_MS - 3) return;
+    S.dt = Math.min(0.05, last ? (now - last) / 1000 : 0.033); last = now; S.t += S.dt;
+    frame(S);
   };
   const start = () => { if (on) return; on = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); };
   const stop = () => { on = false; cancelAnimationFrame(raf); };
@@ -249,7 +252,7 @@ function scene(canvas, { init, frame, dprMax = 2 }) {
       const G = geo(S), rot = [Math.cos(alpha), Math.sin(alpha)], U = w * 0.085;
       // trails fade
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = REDUCE ? '#04060a' : 'rgba(4, 6, 10, .10)'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = REDUCE ? '#04060a' : `rgba(4, 6, 10, ${(1 - 0.9 ** (dt * 60)).toFixed(3)})`; ctx.fillRect(0, 0, w, h); // same trail length at any frame rate
       const paths = COL.map(() => new Path2D());
       const steps = REDUCE ? 40 : 1, dtt = REDUCE ? 0.03 : dt;
       for (const p of ps) {
