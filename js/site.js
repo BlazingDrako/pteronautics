@@ -338,6 +338,7 @@ const ATLAS_TOOLS = [
   ['Propulsion', 'Propulsion', [
     ['cycles', 'Thermodynamic Cycles', 'Otto, Diesel, Brayton and pulse cycles, in a running cylinder or a gas turbine.'],
     ['rocket', 'Rocket Engines', 'Size a liquid engine from a thrust requirement, burn a solid grain back, stage a launcher.'],
+    ['space', 'Space Propulsion', 'Nuclear thermal rockets, ion and Hall thrusters, arcjets and sails, each engine shown working.'],
     ['turbine', 'Jet Engine Cycles', 'Turbojets to scramjets station by station, with a cut-away and a T–s diagram.'],
     ['heat', 'Heat Transfer', 'Layered walls, convection correlations, and radiation from the Planck spectrum to shields.'],
     ['rotors', 'Propellers & Rotors', 'Blade element momentum theory, helicopter power and autorotation, multirotor endurance.']]],
@@ -359,8 +360,8 @@ const ATLAS_TOOLS = [
   const WORDS = { 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen', 19: 'Nineteen', 20: 'Twenty' };
   $('[data-tool-count]').textContent = String(all.length).padStart(2, '0');
   $('[data-tool-words]').textContent = WORDS[all.length] || String(all.length);
-  // three wide cards make the full grid come out even: 3 × 2 + 14 = 20 = 5 rows of 4
-  const WIDE = new Set(['airfoil', 'rocket', 'orbits']);
+  // two wide cards make the full grid come out even: 2 × 2 + 16 = 20 = 5 rows of 4
+  const WIDE = new Set(['airfoil', 'rocket']);
   let filter = 'all';
   const paint = (PREVIEWS = null) => {
     box.replaceChildren(...all.map(([group, id, title, blurb]) => {

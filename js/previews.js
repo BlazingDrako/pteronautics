@@ -159,6 +159,16 @@ function rocket() {
   return svg(s);
 }
 
+function space() {
+  // an ion thruster in section: discharge chamber, screen and accel grids, the ion beam fanning out, a neutralizer below
+  let s = `<path class="pv-fill" d="M40 22 L150 22 L150 98 L40 98 L28 84 L28 36 Z"/>`;
+  s += `<path class="pv-wall" d="M150 22 L40 22 L28 36 L28 84 L40 98 L150 98"/>`;
+  s += `<path class="pv-dash" d="M156 24 L156 96 M166 24 L166 96"/>`;
+  s += `<path class="pv-stream flow" d="M168 30 L320 14 M168 45 L320 40 M168 60 L320 60 M168 75 L320 80 M168 90 L320 106"/>`;
+  s += `<rect class="pv-rbody" x="28" y="54" width="22" height="12" rx="2"/><rect class="pv-rbody" x="176" y="106" width="16" height="8" rx="2"/>`;
+  return svg(s);
+}
+
 function orbits() {
   let s = `<circle class="pv-body" cx="160" cy="60" r="12"/>`;
   s += `<ellipse class="pv-dash flow" cx="160" cy="60" rx="38" ry="30"/><ellipse class="pv-up" cx="160" cy="60" rx="120" ry="50"/>`;
@@ -272,4 +282,4 @@ function spacecraft() {
   return svg(s);
 }
 
-export const PREVIEWS = { cycles, heat, airfoil, compressible, cfd, turbine: propulsion, structures, flight, gnc, formulas, rocket, orbits, wings, rotors, materials, launch, spacecraft };
+export const PREVIEWS = { cycles, heat, airfoil, compressible, cfd, turbine: propulsion, structures, flight, gnc, formulas, rocket, space, orbits, wings, rotors, materials, launch, spacecraft };
