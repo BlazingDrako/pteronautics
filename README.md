@@ -21,7 +21,6 @@ https://blazingdrako.github.io/pteronautics-loom/     Loom
 
 So the page frames Loom live from `../pteronautics-loom/`, and links into Atlas:
 
-- **From Atlas:** the line-art preview of every tool, on the tool cards. Atlas's Home no longer uses them, so they are kept here in `js/previews.js`.
 - **From Loom:** the CubeSat power system sample, live and read-only (pan, zoom, select), in a frame: Loom's `embed.html` builds the sample and shows the view the tabs pick (the Systems V, a block diagram, an activity, equations, requirements, states). It is drawn by Loom with Loom's own styles, which is why it is a frame rather than an import, in Loom's dark theme, like the page.
 
 Loom is never copied or screenshotted, so the page always shows it as it is. If it cannot be reached, its figure falls back to text and every link still works. If you rename or move these files in Loom, update `js/site.js`:
@@ -30,7 +29,14 @@ Loom is never copied or screenshotted, so the page always shows it as it is. If 
 
 The tool names and one-line summaries of Atlas's tools are written into `js/site.js` (the `ATLAS_TOOLS` list), following the Atlas home page; update them there when Atlas gains a tool.
 
-The page is dark and cinematic, like Atlas's Home: three full-screen live scenes drawn on canvases in `js/site.js` (Earth's limb at orbital sunrise with a satellite crossing; potential flow round a Joukowski wing section, coloured by speed, that you pitch by moving over it; Loom's four layer threads woven across a warp), words in poster type over them, and frosted-glass panels. Each scene runs only while it is on screen and holds still for people who ask for reduced motion. `css/tokens.css` is a copy of Atlas's `css/tokens.css` (keep them in step), `css/base.css` holds the fonts and the brand mark, and the preview styles come from Atlas (`css/previews.css`), so the site keeps its look on its own.
+The page opens on one launch, drawn with WebGL2 and no library. Scrolling flies a made-up two-stage rocket through staging and fairing separation, then closes in on the 3U CubeSat it carries, modelled at its true size, and takes it apart. The requirements beside it are the ones in Loom's CubeSat sample (EPS-001 to EPS-004); update them in `index.html` if the sample changes.
+
+- `js/ascent.js`: the launch simulation behind the telemetry and the payload slider (point mass, round still Earth, drag, a linear-tangent second stage solved for a 200 km circular orbit). The Earth is drawn from higher up than the telemetry says, so its curve shows.
+- `js/rocket.js`: the vehicle, exhaust, Earth and CubeSat. `createRocket()` returns `draw(state)`.
+- `js/panels.js`: the moving drawing for each of Atlas's five disciplines, on 2-D canvases.
+- `js/site.js`: the page. `CHAPTERS` holds each chapter's camera and what the vehicle is doing. The clock runs on while a chapter is being read, and the streaks of ice are there to show motion rather than to scale.
+
+Everything is drawn only while it is on screen, and nothing moves by itself for people who ask for reduced motion. Without WebGL2 the page keeps its words and links over a plain backdrop. The layout is designed for desktop. `css/tokens.css` is a copy of Atlas's (keep them in step) and `css/base.css` holds the fonts.
 
 ## Run it locally
 
